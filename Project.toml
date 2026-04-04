@@ -6,7 +6,7 @@ version = "0.1.0"
 NLPModels = "a4795742-8479-5a88-8948-cc11e1c8c1a6"
 ExaModels = "1037b233-b668-4ce9-9b63-f9f681f55dd2"
 COPSBenchmark = "3c263af4-7bba-497b-afe4-00c59a0a48a5"
-ExaModelsLuksanVlcek = "dc0393f0-98a3-4386-a65b-465e1307889b"
+LuksanVlcekBenchmark = "dc0393f0-98a3-4386-a65b-465e1307889b"
 ExaModelsPower = "2fff4b78-0b6c-428d-bac8-85ccea8c4bdf"
 
 [extras]

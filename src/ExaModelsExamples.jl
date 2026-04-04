@@ -4,12 +4,12 @@ import NLPModels
 import ExaModels
 import COPSBenchmark
 import ExaModelsPower
-import ExaModelsLuksanVlcek
+import LuksanVlcekBenchmark
 include("OptimalControl/OptimalControl.jl")
 
 const NAMES = Dict{Symbol, Vector{Symbol}}()
 
-for MODULE in [:COPSBenchmark, :ExaModelsPower, :ExaModelsLuksanVlcek, :ExaModelsOptimalControl]
+for MODULE in [:COPSBenchmark, :ExaModelsPower, :LuksanVlcekBenchmark, :ExaModelsOptimalControl]
     _NAMES = Symbol[]
     for name in names(eval(MODULE); all = true)
         str = string(name)

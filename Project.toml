@@ -16,5 +16,10 @@ MadNLP = "2621e9c9-9eb4-46b1-8089-e8c72242dfb6"
 MadNLPGPU = "d72a61cc-809d-412f-99be-fd81f4b8a598"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
+[sources]
+COPSBenchmark = {rev = "ss/aot", url = "https://github.com/MadNLP/COPSBenchmark.jl"}
+LuksanVlcekBenchmark = {rev = "ss/aot", url = "https://github.com/MadNLP/ExaModelsLuksanVlcek.jl"}
+ExaModelsPower = {rev = "ss/aot", url = "https://github.com/MadNLP/ExaModelsPower.jl"}
+
 [targets]
 test = ["Test", "MadNLP", "MadNLPGPU", "KernelAbstractions", "CUDA"]

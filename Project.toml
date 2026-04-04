@@ -1,17 +1,13 @@
 name = "ExaModelsExamples"
 uuid = "ff8351d9-12a3-4c2d-a61a-51dfbae68567"
-authors = ["Sungho Shin <sshin@anl.gov>"]
 version = "0.1.0"
 
 [deps]
-Downloads = "f43a241f-c20a-4ad4-852c-f6b1247861c6"
+NLPModels = "a4795742-8479-5a88-8948-cc11e1c8c1a6"
 ExaModels = "1037b233-b668-4ce9-9b63-f9f681f55dd2"
-JLD2 = "033835bb-8acc-5ee8-8aae-3f567f8a3819"
-PowerModels = "c36e90e8-916a-50a6-bd94-075b64ef4655"
-Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
-
-[compat]
-CUDA = "5.2.0"
+COPSBenchmark = "3c263af4-7bba-497b-afe4-00c59a0a48a5"
+ExaModelsLuksanVlcek = "dc0393f0-98a3-4386-a65b-465e1307889b"
+ExaModelsPower = "2fff4b78-0b6c-428d-bac8-85ccea8c4bdf"
 
 [extras]
 CUDA = "052768ef-5323-5732-b1bb-66c8b64840ba"

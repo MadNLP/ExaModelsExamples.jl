@@ -1,38 +1,27 @@
 module ExaModelsExamples
 
-import JLD2
-import Downloads
-import ExaModels: ExaModels, NLPModels
-import PowerModels: PowerModels, silence
-import Random
+import NLPModels
+import ExaModels
+import COPSBenchmark
+import ExaModelsPower
+import ExaModelsLuksanVlcek
+include("OptimalControl/OptimalControl.jl")
 
-include("OPF/opf.jl")
-include("OPF/scopf.jl")
-include("OPF/mpopf.jl")
-include("Misc/luksanvlcek.jl")
-include("OptimalControl/distillation.jl")
-include("OptimalControl/quadrotor.jl")
-include("OptimalControl/goddard.jl")
+const NAMES = Dict{Symbol, Vector{Symbol}}()
 
-const NAMES = filter(names(ExaModelsExamples; all = true)) do x
-    str = string(x)
-    endswith(str, "model") && !startswith(str, "#")
-end
-
-for name in filter(names(ExaModelsExamples; all = true)) do x
-    endswith(string(x), "model")
-end
-    @eval export $name
-end
-
-function __init__()
-    if haskey(ENV, "EXA_MODELS_DEPOT")
-        global TMPDIR = ENV["EXA_MODELS_DEPOT"]
-    else
-        global TMPDIR = joinpath(@__DIR__,"..","data")
-        mkpath(TMPDIR)
+for MODULE in [:COPSBenchmark, :ExaModelsPower, :ExaModelsLuksanVlcek, :ExaModelsOptimalControl]
+    _NAMES = Symbol[]
+    for name in names(eval(MODULE); all = true)
+        str = string(name)
+        if endswith(str, "model") && !startswith(str, "#")
+            push!(_NAMES, name)
+            @eval begin
+                using .$MODULE: $name
+                export $name
+            end
+        end
     end
-    PowerModels.silence()
+    NAMES[MODULE] = _NAMES
 end
 
 end # module ExaModelsExamples
